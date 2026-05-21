@@ -1,0 +1,124 @@
+#include <iostream>
+#include <string>
+#include "windows.h"
+using namespace std;
+
+class Patient {
+private:
+    string surname;
+    string name;
+    string patronymic;
+    string address;
+    int cardNumber;
+    string diagnosis;
+
+public:
+    void setSurname(const string& s) { surname = s; }
+    void setName(const string& n) { name = n; }
+    void setPatronymic(const string& p) { patronymic = p; }
+    void setAddress(const string& a) { address = a; }
+    void setCardNumber(int num) { cardNumber = num; }
+    void setDiagnosis(const string& d) { diagnosis = d; }
+
+    string getSurname()   const { return surname; }
+    string getName()      const { return name; }
+    string getPatronymic()const { return patronymic; }
+    string getAddress()   const { return address; }
+    int    getCardNumber()const { return cardNumber; }
+    string getDiagnosis() const { return diagnosis; }
+
+    void show() const {
+        cout << "Patient: " << surname << " " << name << " " << patronymic << endl;
+        cout << "Address: " << address << endl;
+        cout << "Medical card number: " << cardNumber << endl;
+        cout << "Diagnosis: " << diagnosis << endl;
+        cout << "----------------------------------" << endl;
+    }
+};
+
+int main() {
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+
+    int N;
+    cout << "Enter number of patients: ";
+    cin >> N;
+
+    Patient* patients = new Patient[N];
+
+    string surname, name, patronymic, address, diagnosis;
+    int cardNumber;
+
+    cin.ignore();
+
+    for (int i = 0; i < N; ++i) {
+        cout << "\nPatient #" << i + 1 << endl;
+
+        cout << "Enter surname: ";
+        getline(cin, surname);
+        patients[i].setSurname(surname);
+
+        cout << "Enter name: ";
+        getline(cin, name);
+        patients[i].setName(name);
+
+        cout << "Enter patronymic: ";
+        getline(cin, patronymic);
+        patients[i].setPatronymic(patronymic);
+
+        cout << "Enter address: ";
+        getline(cin, address);
+        patients[i].setAddress(address);
+
+        cout << "Enter medical card number: ";
+        cin >> cardNumber;
+        patients[i].setCardNumber(cardNumber);
+        cin.ignore();
+
+        cout << "Enter diagnosis: ";
+        getline(cin, diagnosis);
+        patients[i].setDiagnosis(diagnosis);
+    }
+
+    cout << "\nEnter diagnosis to search: ";
+    string searchDiagnosis;
+    getline(cin, searchDiagnosis);
+
+    cout << "\nPatients with diagnosis \"" << searchDiagnosis << "\":" << endl;
+    bool found = false;
+
+    for (int i = 0; i < N; ++i) {
+        if (patients[i].getDiagnosis() == searchDiagnosis) {
+            patients[i].show();
+            found = true;
+        }
+    }
+
+    if (!found)
+        cout << "No patients with this diagnosis found." << endl;
+
+    int left, right;
+    cout << "\nEnter start of card number interval: ";
+    cin >> left;
+    cout << "Enter end of card number interval: ";
+    cin >> right;
+
+    cout << "\nPatients with card number in interval ["
+        << left << "; " << right << "]:" << endl;
+
+    found = false;
+
+    for (int i = 0; i < N; ++i) {
+        int num = patients[i].getCardNumber();
+        if (num >= left && num <= right) {
+            patients[i].show();
+            found = true;
+        }
+    }
+
+    if (!found)
+        cout << "No patients found in this interval." << endl;
+
+    delete[] patients;
+    return 0;
+}
